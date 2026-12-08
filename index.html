@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Goldenglow - Healthy Skin + Glowing You</title>
+  <link rel="icon" href="https://cdn.mydilla.com/business/91dfcfb0-a300-461c-a3fe-74e5b1ab5429/bqn7duc-Golden_Glow_Metallic_Logo.png">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #fff; color: #333; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 10px 20px; border-bottom: 1px solid #eee; position: sticky; top: 0; background: #fff; z-index: 100; }
+    .logo { height: 40px; }
+    .header-right { display: flex; align-items: center; gap: 15px; }
+    .header-right a, .header-right button { text-decoration: none; color: #333; background: none; border: none; cursor: pointer; font-size: 14px; }
+    .cart-count { background: #000; color: #fff; border-radius: 50%; padding: 2px 6px; font-size: 12px; }
+    .filters { display: flex; gap: 10px; padding: 15px 20px; }
+    select { padding: 8px 12px; border: 1px solid #ddd; border-radius: 20px; background: #fff; }
+    .featured { padding: 20px; }
+    .featured h2 { display: flex; align-items: center; gap: 8px; margin-bottom: 15px; }
+    .featured-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; }
+    .featured-card { position: relative; border-radius: 12px; overflow: hidden; }
+    .featured-card img { width: 100%; height: 250px; object-fit: cover; }
+    .featured-card .overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.7)); color: #fff; padding: 20px; }
+    .products { padding: 0 20px 40px; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; }
+    .product-card { border: 1px solid #f0f0f0; border-radius: 12px; overflow: hidden; background: #fff; }
+    .product-card img { width: 100%; height: 180px; object-fit: cover; }
+    .product-info { padding: 10px; }
+    .product-name { font-weight: 600; font-size: 14px; margin-bottom: 5px; }
+    .price { font-weight: bold; font-size: 16px; }
+    .original-price { text-decoration: line-through; color: #999; font-size: 14px; margin-left: 5px; }
+    .out-of-stock { color: #e74c3c; font-size: 12px; font-weight: bold; margin: 5px 0; }
+    .actions { display: flex; gap: 5px; margin-top: 8px; }
+    .actions button { flex: 1; padding: 8px; border: 1px solid #ddd; border-radius: 20px; background: #fff; cursor: pointer; }
+    .actions .add-cart { background: #c9a227; color: #fff; border: none; }
+    .actions .add-cart:disabled { background: #ccc; }
+    footer { padding: 30px 20px; background: #fafafa; text-align: center; margin-top: 20px; }
+    footer .logo { height: 50px; margin-bottom: 10px; }
+    .whatsapp { position: fixed; bottom: 20px; right: 20px; background: #25D366; color: #fff; border-radius: 50%; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; font-size: 30px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); text-decoration: none; z-index: 1000; }
+    .pagination { display: flex; justify-content: center; align-items: center; gap: 15px; padding: 20px; }
+    .pagination button { padding: 8px 16px; border: 1px solid #ddd; border-radius: 20px; background: #fff; cursor: pointer; }
+    .pagination button:disabled { opacity: 0.5; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="https://cdn.mydilla.com/business/91dfcfb0-a300-461c-a3fe-74e5b1ab5429/bqn7duc-Golden_Glow_Metallic_Logo.png" alt="Golden Glow" class="logo">
+    <div class="header-right">
+      <button>🔍</button>
+      <a href="#" id="cart-link">🛒 <span class="cart-count" id="cart-count">0</span></a>
+      <a href="#">Sign In</a>
+    </div>
+  </header>
+
+  <section class="featured">
+    <h2>⭐ Featured</h2>
+    <div class="featured-grid">
+      <a href="#" class="featured-card">
+        <img src="https://cdn.mydilla.com/products/_u/91dfcfb0-a300-461c-a3fe-74e5b1ab5429/761ea031-e59c-47f1-af9a-be477012a41c/c6e7218-C4CA2B4D-BC3D-45FF-BE82-00B5CAC328C8.png?width=800&format=webp&quality=75" alt="Lightening Kit">
+        <div class="overlay">
+          <h3>Lightening Kit</h3>
+          <p>NGN 30,000.00</p>
+        </div>
+      </a>
+      <a href="#" class="featured-card">
+        <img src="https://cdn.mydilla.com/products/_u/91dfcfb0-a300-461c-a3fe-74e5b1ab5429/6afb0b5f-71d1-4bb0-ae8a-2c4b3e0cf0bf/wqva0h7-CC5AD140-77CA-4190-92D7-0B108BCAF681.png?width=800&format=webp&quality=75" alt="Caramel Kit">
+        <div class="overlay">
+          <h3>Caramel Kit</h3>
+          <p>NGN 30,000.00</p>
+        </div>
+      </a>
+      <a href="#" class="featured-card">
+        <img src="https://cdn.mydilla.com/products/_u/91dfcfb0-a300-461c-a3fe-74e5b1ab5429/d2125fdb-eefa-48dc-924f-7ebf73057f90/vyirk39-IMG_6580.png?width=800&format=webp&quality=75" alt="Black Soap & Glow Oil Combo">
+        <div class="overlay">
+          <h3>Black Soap & Glow Oil Combo</h3>
+          <p>NGN 5,000.00</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <div class="filters">
+    <select id="sort">
+      <option>Newest</option>
+      <option>Price: Low to High</option>
+      <option>Price: High to Low</option>
+    </select>
+    <select id="filter">
+      <option>All</option>
+      <option>In Stock</option>
+      <option>Out of Stock</option>
+    </select>
+  </div>
+
+  <div class="products" id="products">
+  </div>
+
+  <div class="pagination">
+    <button disabled>Previous</button>
+    <span>Page 2</span>
+    <button disabled>Next</button>
+  </div>
+
+  <footer>
+    <img src="https://cdn.mydilla.com/business/91dfcfb0-a300-461c-a3fe-74e5b1ab5429/bqn7duc-Golden_Glow_Metallic_Logo.png" alt="Golden Glow" class="logo">
+    <p>Bringing out your best skin naturally!</p>
+    <div style="margin: 15px 0;">
+      <a href="#">Instagram</a> &nbsp; <a href="#">TikTok</a>
+    </div>
+    <p style="font-size: 12px; color: #666;">QUICK LINKS</p>
+    <p><a href="#">Home</a> &nbsp; <a href="#">About</a></p>
+    <p style="margin-top: 20px; font-size: 12px;">© 2026 Goldenglow. All rights reserved.</p>
+    <p style="font-size: 12px; margin-top: 10px;">Secure Payment &nbsp; Powered by Dilla</p>
+  </footer>
+
+  <a href="https://wa.me/" class="whatsapp" title="Chat on WhatsApp">💬</a>
+
+  <script>
+    const products = [
+      { name: "Body Glow Oil (100ml)", price: 4000, original: 8000, img: "https://cdn.mydilla.com/products/_u/91dfcfb0-a300-461c-a3fe-74e5b1ab5429/b026ca17-9dd2-4f2e-bcd5-e4aaac255996/nalsafg-0D372B10-9C14-46BA-B5F4-6ACA77A43AF9.png?width=640&format=webp&quality=75", stock: true },
+      { name: "Acne Face & Body Kit", price: 38000, original: 55000, img: "https://cdn.mydilla.com/products/_u/91dfcfb0-a300-461c-a3fe-74e5b1ab5429/95595a51-4cf1-4c3e-84de-0be606c2cb39/bsc21vv-EA3467D7-3833-47F7-B826-6B260C94324C.png?width=640&format=webp&quality=75", stock: true },
+      { name: "Lightening Kit", price: 30000, original: null, img: "https://cdn.mydilla.com/products/_u/91dfcfb0-a300-461c-a3fe-74e5b1ab5429/761ea031-e59c-47f1-af9a-be477012a41c/c6e7218-C4CA2B4D-BC3D-45FF-BE82-00B5CAC328C8.png?width=640&format=webp&quality=75", stock: false },
+      { name: "Caramel Kit", price: 30000, original: null, img: "https://cdn.mydilla.com/products/_u/91dfcfb0-a300-461c-a3fe-74e5b1ab5429/6afb0b5f-71d1-4bb0-ae8a-2c4b3e0cf0bf/wqva0h7-CC5AD140-77CA-4190-92D7-0B108BCAF681.png?width=640&format=webp&quality=75", stock: false },
+      { name: "Skin Glow Black Soap Body - 250ml", price: 4500, original: 9000, img: "https://cdn.mydilla.com/products/_u/91dfcfb0-a300-461c-a3fe-74e5b1ab5429/d2125fdb-eefa-48dc-924f-7ebf73057f90/vyirk39-IMG_6580.png?width=640&format=webp&quality=75", stock: true },
+      { name: "Skin Glow Black Soap - 500ml", price: 9000, original: 18000, img: "https://cdn.mydilla.com/products/_u/91dfcfb0-a300-461c-a3fe-74e5b1ab5429/d2125fdb-eefa-48dc-924f-7ebf73057f90/vyirk39-IMG_6580.png?width=640&format=webp&quality=75", stock: true },
+      { name: "Skin Glow Black Soap Body - 1 Litre", price: 18000, original: 36000, img: "https://cdn.mydilla.com/products/_u/91dfcfb0-a300-461c-a3fe-74e5b1ab5429/d2125fdb-eefa-48dc-924f-7ebf73057f90/vyirk39-IMG_6580.png?width=640&format=webp&quality=75", stock: true },
+      { name: "Carrot Lightening Body Soap & Glow Oil combo", price: 7500, original: null, img: "https://cdn.mydilla.com/no_image.svg?width=640&format=webp&quality=75", stock: false },
+      { name: "Black Soap & Glow Oil Combo", price: 5000, original: null, img: "https://cdn.mydilla.com/products/_u/91dfcfb0-a300-461c-a3fe-74e5b1ab5429/d2125fdb-eefa-48dc-924f-7ebf73057f90/vyirk39-IMG_6580.png?width=640&format=webp&quality=75", stock: false }
+    ];
+
+    let cart = [];
+
+    function formatPrice(n) {
+      return 'NGN ' + n.toLocaleString() + '.00';
+    }
+
+    function renderProducts() {
+      const container = document.getElementById('products');
+      container.innerHTML = products.map((p, i) => `
+        <div class="product-card">
+          <img src="${p.img}" alt="${p.name}">
+          <div class="product-info">
+            <div class="product-name">${p.name}</div>
+            <div>
+              <span class="price">${formatPrice(p.price)}</span>
+              ${p.original ? `<span class="original-price">${formatPrice(p.original)}</span>` : ''}
+            </div>
+            ${!p.stock ? '<div class="out-of-stock">OUT OF STOCK</div>' : ''}
+            <div class="actions">
+              <button>♡</button>
+              <button class="add-cart" ${!p.stock ? 'disabled' : ''} onclick="addToCart(${i})">${p.stock ? 'Add to cart' : 'Out of stock'}</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addToCart(index) {
+      cart.push(products[index]);
+      document.getElementById('cart-count').textContent = cart.length;
+      alert(products[index].name + ' added to cart!');
+    }
+
+    renderProducts();
+  </script>
+</body>
+</html>
